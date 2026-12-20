@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Swift Tech - Virtual Assistant and Data Entry support by Idima Victor Ujah.">
+  <title>Swift Tech | Virtual Assistant & Data Entry Support</title>
+  <style>
+    :root {
+      --navy: #10243a;
+      --blue: #176b87;
+      --teal: #25a18e;
+      --ink: #243447;
+      --muted: #607080;
+      --paper: #f5f8fb;
+      --white: #ffffff;
+      --line: #e2eaf0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 91%); margin: auto; }
+    header {
+      background: rgba(16,36,58,.97);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 15px rgba(0,0,0,.12);
+    }
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; }
+    .logo span { color: #5ed6c2; }
+    nav { display: flex; gap: 19px; align-items: center; }
+    nav a { font-size: .9rem; color: #e8f0f5; }
+    nav a:hover { color: #5ed6c2; }
+    .menu-btn {
+      display: none; background: transparent; color: white;
+      border: 1px solid #617487; border-radius: 8px;
+      padding: 7px 11px; font-size: 1rem;
+    }
+    .hero {
+      background: linear-gradient(125deg, #10243a 0%, #174d69 65%, #176b87 100%);
+      color: white;
+      padding: 92px 0 86px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.5fr .8fr;
+      gap: 45px; align-items: center;
+    }
+    .eyebrow {
+      color: #72e0cf; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 2px; font-size: .78rem; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2.3rem, 6vw, 4.1rem); line-height: 1.1; margin-bottom: 18px; }
+    .hero p { color: #e1edf3; max-width: 650px; margin-bottom: 25px; }
+    .hero strong { color: #75e1d0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 12px 19px; border-radius: 8px;
+      font-weight: 700; font-size: .93rem;
+    }
+    .btn-primary { background: #5ed6c2; color: #10243a; }
+    .btn-outline { border: 1px solid #d8e7ee; color: white; }
+    .profile-card {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      border-radius: 18px; padding: 28px; text-align: center;
+      backdrop-filter: blur(5px);
+    }
+    .avatar {
+      width: 108px; height: 108px; border-radius: 50%;
+      display: grid; place-items: center; margin: 0 auto 16px;
+      background: #5ed6c2; color: #10243a; font-size: 2.2rem; font-weight: 800;
+    }
+    .profile-card h2 { font-size: 1.25rem; margin-bottom: 5px; }
+    .profile-card p { font-size: .9rem; margin: 0; }
+    section { padding: 72px 0; }
+    .section-title { color: var(--navy); font-size: 2rem; margin-bottom: 9px; }
+    .section-intro { color: var(--muted); max-width: 700px; margin-bottom: 30px; }
+    .about-grid, .contact-grid {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 25px;
+    }
+    .card {
+      background: white; border: 1px solid var(--line); border-radius: 14px;
+      padding: 24px; box-shadow: 0 7px 22px rgba(16,36,58,.045);
+    }
+    .card h3 { color: var(--navy); margin-bottom: 10px; font-size: 1.1rem; }
+    .card p { color: var(--muted); }
+    .facts { display: grid; gap: 13px; }
+    .fact { border-bottom: 1px solid var(--line); padding-bottom: 11px; }
+    .fact:last-child { border: 0; padding: 0; }
+    .fact b { display: block; color: var(--navy); font-size: .86rem; }
+    .fact span { color: var(--muted); font-size: .94rem; }
+    .skills-grid, .services-grid, .projects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px;
+    }
+    .skill, .service, .project {
+      background: white; border: 1px solid var(--line); border-radius: 13px;
+      padding: 21px;
+    }
+    .skill { color: var(--navy); font-weight: 700; }
+    .service .icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .service p, .project p { color: var(--muted); font-size: .93rem; }
+    .project small { color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .project h3 { color: var(--navy); margin: 8px 0; }
+    .notice {
+      margin-top: 20px; background: #e9f5f4; color: #245b5b;
+      border-left: 4px solid var(--teal); border-radius: 8px; padding: 14px 17px;
+      font-size: .9rem;
+    }
+    .contact-box { background: var(--navy); color: white; }
+    .contact-box h3 { color: white; }
+    .contact-box p { color: #dce8ee; }
+    .email-link { display: inline-block; color: #75e1d0; font-weight: 700; margin-top: 12px; overflow-wrap: anywhere; }
+    footer { background: #0b1a2a; color: #c7d3dc; text-align: center; padding: 23px 0; font-size: .86rem; }
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      nav {
+        display: none; position: absolute; left: 0; right: 0; top: 68px;
+        background: #10243a; padding: 17px 5%; flex-direction: column; align-items: flex-start;
+      }
+      nav.open { display: flex; }
+      .hero { padding: 66px 0; }
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .profile-card { max-width: 360px; }
+      section { padding: 55px 0; }
+      .skills-grid, .services-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .skills-grid, .services-grid, .projects-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home">SWIFT <span>TECH</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">Menu ☰</button>
+      <nav id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Virtual Assistance • Data Entry • Admin Support</div>
+          <h1>Reliable support for your <strong>everyday business tasks.</strong></h1>
+          <p>I'm Idima Victor Ujah, a Computer Science graduate offering organized virtual assistance, accurate data entry, customer communication, and administrative support.</p>
+          <div class="buttons">
+            <a class="btn btn-primary" href="#contact">Contact Me</a>
+            <a class="btn btn-outline" href="#projects">View My Projects</a>
+          </div>
+        </div>
+        <div class="profile-card">
+          <div class="avatar">VU</div>
+          <h2>Idima Victor Ujah</h2>
+          <p>Virtual Assistant &amp;<br>Data Entry Specialist</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-intro">A dependable and detail-conscious support professional focused on helping businesses keep information organized and daily tasks moving.</p>
+        <div class="about-grid">
+          <div class="card">
+            <h3>My Approach</h3>
+            <p>I value accuracy, confidentiality, clear communication, and meeting agreed deadlines. I aim to understand each task, follow instructions carefully, check my work, and ask for approval before taking actions outside my authority.</p>
+            <br>
+            <p>I am continuing to develop my practical skills with spreadsheets, email tools, document preparation, and online productivity platforms.</p>
+          </div>
+          <div class="card facts">
+            <div class="fact"><b>Education</b><span>B.Sc. Computer Science, Benue State University (2026)</span></div>
+            <div class="fact"><b>IT Placement</b><span>Adesly Computer and Photos, Otukpo — 6 months</span></div>
+            <div class="fact"><b>Brand</b><span>Swift Tech</span></div>
+            <div class="fact"><b>Professional Focus</b><span>Virtual Assistance &amp; Data Entry</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">My Skills</h2>
+        <p class="section-intro">Tools and capabilities I use for administrative and digital support tasks.</p>
+        <div class="skills-grid">
+          <div class="skill">Email Management</div>
+          <div class="skill">Data Entry</div>
+          <div class="skill">Customer Service</div>
+          <div class="skill">Document Preparation</div>
+          <div class="skill">Calendar Management</div>
+          <div class="skill">Microsoft Excel</div>
+          <div class="skill">Google Sheets</div>
+          <div class="skill">Google Docs</div>
+          <div class="skill">Gmail &amp; Google Calendar</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="section-intro">Practical support to help clients manage routine work more efficiently.</p>
+        <div class="services-grid">
+          <article class="service"><div class="icon">✉️</div><h3>Email Support</h3><p>Organizing inboxes and preparing clear, professional email replies.</p></article>
+          <article class="service"><div class="icon">📊</div><h3>Data Entry &amp; Spreadsheets</h3><p>Entering, checking, sorting, and organizing records in Excel and Google Sheets.</p></article>
+          <article class="service"><div class="icon">📝</div><h3>Document Preparation</h3><p>Preparing and formatting business documents, notices, and meeting reports.</p></article>
+          <article class="service"><div class="icon">📅</div><h3>Calendar Support</h3><p>Scheduling appointments, setting reminders, and coordinating meeting details.</p></article>
+          <article class="service"><div class="icon">💬</div><h3>Customer Support</h3><p>Responding politely to enquiries and escalating issues that need approval.</p></article>
+          <article class="service"><div class="icon">🔎</div><h3>Online Research</h3><p>Gathering information and organizing findings from appropriate sources.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">My Projects</h2>
+        <p class="section-intro">Training-based sample projects demonstrating practical administrative and spreadsheet skills.</p>
+        <div class="projects-grid">
+          <article class="project"><small>Project 01</small><h3>Customer Database</h3><p>A Google Sheets sample with customer IDs, names, contact details, and locations, including sorting, filtering, and record counting.</p></article>
+          <article class="project"><small>Project 02</small><h3>Monthly Sales Report</h3><p>An Excel or Google Sheets sample using multiplication for product totals and SUM for overall revenue.</p></article>
+          <article class="project"><small>Project 03</small><h3>Email &amp; Admin Samples</h3><p>Practice customer email replies, report-submission messages, meeting reports, and scheduling exercises.</p></article>
+        </div>
+        <div class="notice">These are practice projects created during training. They are presented as sample work, not as paid client projects.</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-title">Let's Work Together</h2>
+          <p class="section-intro">I'm open to entry-level virtual assistant, data entry, and administrative support opportunities where I can contribute, learn, and deliver dependable work.</p>
+        </div>
+        <div class="card contact-box">
+          <h3>Contact Swift Tech</h3>
+          <p>Idima Victor Ujah</p>
+          <a class="email-link" href="mailto:victoridima002@gmail.com">victoridima002@gmail.com</a>
+          <p style="margin-top:14px;font-size:.88rem;">For work enquiries, please send an email describing the tasks and requirements.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Swift Tech. Portfolio of Idima Victor Ujah.</div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
